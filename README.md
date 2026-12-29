@@ -101,10 +101,10 @@ In admin PowerShell, run ipconfig /renew. DHCP automatically assigns IP addresse
 <br />
 
 <p>
-
+<img width="1999" height="1067" alt="image7" src="https://github.com/user-attachments/assets/574efaef-bb49-4be8-86c9-737a5899927d" />
 </p>
 <p>
-Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.
+From the command line, run nslookup on google.com and disney.com. DNS translates domain names into IP addresses. Wireshark allows us to observe DNS queries and responses between the Windows VM and the DNS server. 
 </p>
 <br />
 
