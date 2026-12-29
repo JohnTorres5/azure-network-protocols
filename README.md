@@ -31,7 +31,7 @@ In this tutorial, we observe various network traffic to and from Azure Virtual M
 <img width="2560" height="1235" alt="Screenshot 2026-12-29 103151" src="https://github.com/user-attachments/assets/e5be9739-5a8d-49bc-82ba-c1a88d3e319a" />
 </p>
 <p>
-In Microsoft Azure, create a resource group. When you have completed that, start creating the Windows virtual machine first; ensure that, while creating the virtual machine, you select the previously created resource group, and allow it to create a virtual network and subnet. While creating the Linux virtual machine, ensure that you create it in the previous resource group and make sure the virtual network and subnet match those of the Windows virtual machine.
+In Microsoft Azure, begin by creating a Resource Group. Once the Resource Group has been created, start creating the Windows virtual machine. Make sure to select the previously created Resource Group and allow Azure to create a new Virtual Network and Subnet. When creating the Linux virtual machine, select the same Resource Group, Virtual Network, and Subnet used by the Windows virtual machine.
 </p>
 <br />
 
@@ -40,7 +40,7 @@ In Microsoft Azure, create a resource group. When you have completed that, start
 <img width="1699" height="306" alt="Screenshot 2026-12-29 104336" src="https://github.com/user-attachments/assets/1db7958e-335d-4a9e-bc9d-6731bb59d212" />
 </p>
 <p>
-You can see in the above images that both virtual machines are on the same virtual network vnet-westus2-1/snet-westus2-1. By placing both virtual machines on the same virtual network, we allow them to communicate using their private IP addresses.
+As shown in the images above, both virtual machines are connected to the same Virtual Network (vnet-westus2-1) and Subnet (snet-westus2-1). Placing both virtual machines on the same Virtual Network allows them to communicate with each other using their private IP addresses.
 </p>
 <br />
 
@@ -48,7 +48,7 @@ You can see in the above images that both virtual machines are on the same virtu
 <img width="1171" height="311" alt="image2" src="https://github.com/user-attachments/assets/f5c3aa8d-b245-420f-8c52-e23d9a4b244d" />
 </p>
 <p>
-After connecting to your Windows virtual machine via Remote Desktop Connection, download and open Wireshark. Start a packet capture by clicking the Ethernet connection and filtering for ICMP traffic. ICMP is used to test network connectivity. When we ping the private ip address of the Linux virtual machine, request packets are sent from the Windows VM, and the Ubuntu VM responds with reply packets.
+After connecting to the Windows virtual machine through Remote Desktop, download and install Wireshark. Start a packet capture by selecting the Ethernet network interface and applying the ICMP display filter. ICMP is commonly used to test network connectivity. When we ping the private IP address of the Linux virtual machine, the Windows VM sends ICMP Echo Request packets, and the Ubuntu VM responds with ICMP Echo Reply packets. This allows us to verify that the two virtual machines can successfully communicate with each other.
 </p>
 <br />
 
@@ -56,7 +56,7 @@ After connecting to your Windows virtual machine via Remote Desktop Connection, 
 <img width="1250" height="343" alt="image8" src="https://github.com/user-attachments/assets/bcb5c447-78b2-41b1-af23-f3ac9c3af7b2" />
 </p>
 <p>
-This is what the traffic looks like when pinging an external website like google.com. ICMP traffic can also be used to test connectivity to external networks. You may notice DNS traffic occurring separately when the domain name is resolved into an IP address.
+The image above shows the network traffic generated when pinging an external website such as google.com. ICMP can also be used to test connectivity to external networks. Before sending the ping requests, the Windows VM must resolve the domain name into an IP address using DNS. Wireshark allows us to observe the resulting ICMP packets exchanged with the external destination.
 </p>
 <br />
 
@@ -64,7 +64,7 @@ This is what the traffic looks like when pinging an external website like google
 <img width="1916" height="763" alt="denyicmp" src="https://github.com/user-attachments/assets/33c39a74-5e2a-44fa-9509-7fee67980795" />
 </p>
 <p>
-Open the network security group your Linux VM is using and disable inbound ICMP traffic. The inbound firewall rule DenyAnyCustomAnyInbound blocks ICMP traffic. This prevents the Ubuntu VM from responding to incoming ping requests.
+Open the Network Security Group associated with the Linux virtual machine and configure an inbound security rule to deny ICMP traffic. In this example, the inbound firewall rule named DenyAnyCustomAnyInbound blocks incoming ICMP traffic. This prevents the Ubuntu VM from receiving the ping requests sent by the Windows VM, demonstrating how Network Security Groups can control network communication.
 </p>
 <br />
 
@@ -72,7 +72,7 @@ Open the network security group your Linux VM is using and disable inbound ICMP 
 <img width="1999" height="686" alt="image1" src="https://github.com/user-attachments/assets/14cd3433-8c64-43c6-889a-f2bb823f53d5" />
 </p>
 <p>
-After blocking inbound ICMP traffic through the network security group. When we tried to continuously ping the Ubuntu VM, the Windows VM continued sending ping requests, but the Ubuntu VM no longer responded. You can even see in the cmd that it says 'Request timed out'.
+After blocking inbound ICMP traffic through the Network Security Group, we attempted to continuously ping the Ubuntu VM from the Windows VM. As shown in the screenshot, the Windows VM continued sending ICMP Echo Request packets, but no Echo Reply packets were received. The PowerShell window also displays "Request timed out" messages, confirming that the ping requests were not receiving responses.
 </p>
 <br />
 
@@ -80,7 +80,7 @@ After blocking inbound ICMP traffic through the network security group. When we 
 <img width="1999" height="706" alt="image5" src="https://github.com/user-attachments/assets/5b46b533-3766-4baa-a9a6-5a5b09c2aee9" />
 </p>
 <p>
-Unblock the ICMP inbound traffic by deleting the inbound rule previously created. Afterward, continuously ping the Ubuntu VM and notice that once ICMP traffic was allowed again, the Ubuntu VM resumed responding to ping requests. This demonstrates how NSG rules control network traffic between virtual machines. 
+To restore communication, remove the previously created inbound rule blocking ICMP traffic. Afterward, continuously ping the Ubuntu VM again and observe the results in Wireshark. Once ICMP traffic was allowed again, the Ubuntu VM resumed responding to the ping requests. This demonstrates how modifying Network Security Group rules can allow or restrict network communication between virtual machines.
 </p>
 <br />
 
@@ -88,7 +88,7 @@ Unblock the ICMP inbound traffic by deleting the inbound rule previously created
 <img width="1999" height="884" alt="image6" src="https://github.com/user-attachments/assets/5763782a-d125-4561-85b3-665ef5f9c344" />
 </p>
 <p>
-Filter Wireshark traffic to SSH. SSH into your Linux VM using PowerShell with ssh username@<private IP address>. Once connected, run some Linux commands (cd, pwd, ls, etc.). SSH provides a secure way to remotely access another computer through an encrypted connection. Wireshark can identify SSH traffic, but cannot normally read the encrypted commands and responses. You can exit by typing exit, then pressing Enter. 
+Change the Wireshark display filter to SSH. From PowerShell, establish an SSH connection to the Linux virtual machine using the command `ssh username@private IP address`. Once connected, execute several Linux commands, such as `cd`, `pwd`, and `ls`, to generate network traffic. SSH (Secure Shell) provides a secure way to remotely access and manage another computer through an encrypted connection. Wireshark can identify and display SSH packets, but cannot normally read the encrypted commands and responses. To end the connection, type `exit` and press Enter.
 </p>
 <br />
 
@@ -96,7 +96,7 @@ Filter Wireshark traffic to SSH. SSH into your Linux VM using PowerShell with ss
 <img width="1999" height="590" alt="image3" src="https://github.com/user-attachments/assets/fafe3321-de5a-4fbe-8577-3f4bc4b6aeb3" />
 </p>
 <p>
-Filter Wireshark traffic to DHCP. In admin PowerShell, run ipconfig /renew. DHCP automatically assigns IP addresses and other network configuration information to devices. Renewing the IP address generates DHCP-related network traffic. 
+Change the Wireshark display filter to DHCP. Next, open PowerShell as an administrator and execute the command `ipconfig /renew` to request an IP address lease renewal. DHCP (Dynamic Host Configuration Protocol) automatically assigns IP addresses and other network configuration information to devices. By renewing the IP address, we can observe the DHCP-related traffic exchanged between the Windows VM and the DHCP server.
 </p>
 <br />
 
@@ -104,7 +104,7 @@ Filter Wireshark traffic to DHCP. In admin PowerShell, run ipconfig /renew. DHCP
 <img width="1999" height="1067" alt="image7" src="https://github.com/user-attachments/assets/574efaef-bb49-4be8-86c9-737a5899927d" />
 </p>
 <p>
-Filter Wireshark traffic to DNS. From the command line, run nslookup on google.com and disney.com. DNS translates domain names into IP addresses. Wireshark allows us to observe DNS queries and responses between the Windows VM and the DNS server. 
+Change the Wireshark display filter to DNS. From PowerShell, execute the `nslookup` command for google.com and disney.com to look up their corresponding IP addresses. DNS (Domain Name System) translates domain names into IP addresses, allowing computers to locate websites and other network resources. Wireshark allows us to observe the DNS queries sent by the Windows VM and the responses received from the DNS server.
 </p>
 <br />
 
@@ -112,12 +112,12 @@ Filter Wireshark traffic to DNS. From the command line, run nslookup on google.c
 <img width="1999" height="1068" alt="image4" src="https://github.com/user-attachments/assets/4ee40c22-e8a0-451e-9b74-d6ccf13a7c79" />
 </p>
 <p>
-Filter the Wireshark traffic to tcp.port == 3389. There is continuous traffic, which is because of our remote desktop connection. RDP allows users to remotely interact with another computer. Unlike a simple ping request, RDP continuously exchanges data to maintain the remote desktop session, including screen updates and user input.
+Change the Wireshark display filter to `tcp.port == 3389` to capture RDP traffic. You should notice a continuous stream of packets while the Remote Desktop session is active. This is because RDP (Remote Desktop Protocol) allows users to remotely interact with another computer by continuously exchanging information between the two systems. This includes screen updates, user input, and other session-related data. Unlike a simple ping request, RDP requires ongoing communication to maintain the remote desktop session.
 </p>
 <br />
 
 <p>
-That is all; remember to delete the resource group that you created to clean up when you are finished.
+After completing the lab, disconnect from the Remote Desktop session and return to the Microsoft Azure portal. Delete the Resource Group created at the beginning of the lab. This will remove the associated virtual machines and other resources, helping prevent unnecessary Azure charges.
 </p>
 <br />
 
