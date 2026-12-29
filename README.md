@@ -72,15 +72,15 @@ Open the network security group your Linux VM is using and disable inbound ICMP 
 <img width="1999" height="686" alt="image1" src="https://github.com/user-attachments/assets/14cd3433-8c64-43c6-889a-f2bb823f53d5" />
 </p>
 <p>
-After blocking inbound ICMP traffic through the network security group. When we tried to continuously ping the Ubuntu VM, the Windows VM continued sending ping requests, but the Ubuntu VM no longer responded. You can even see it says 'Request timed out'.
+After blocking inbound ICMP traffic through the network security group. When we tried to continuously ping the Ubuntu VM, the Windows VM continued sending ping requests, but the Ubuntu VM no longer responded. You can even see in the cmd that it says 'Request timed out'.
 </p>
 <br />
 
 <p>
-<img src="https://i.imgur.com/DJmEXEB.png" height="80%" width="80%" alt="Disk Sanitization Steps"/>
+<img width="1999" height="706" alt="image5" src="https://github.com/user-attachments/assets/5b46b533-3766-4baa-a9a6-5a5b09c2aee9" />
 </p>
 <p>
-Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.
+Unblocked the ICMP inbound traffic by deleting the inbound rule previously created. Afterward, continuously ping the Ubuntu VM and notice that once ICMP traffic was allowed again, the Ubuntu VM resumed responding to ping requests. This demonstrates how NSG rules control network traffic between virtual machines. 
 </p>
 <br />
 
