@@ -20,10 +20,10 @@ In this tutorial, we observe various network traffic to and from Azure Virtual M
 
 <h2>High-Level Steps</h2>
 
-- Step 1
-- Step 2
-- Step 3
-- Step 4
+- Step 1: Create two Azure Virtual Machines (Windows 10 and Ubuntu Linux) within the same Resource Group and Virtual Network.
+- Step 2: Install Wireshark on the Windows VM and capture ICMP traffic between the two virtual machines and to external websites.
+- Step 3: Configure Network Security Groups (NSGs) to block and allow ICMP traffic, observing how firewall rules affect network communication.
+- Step 4: Capture and analyze SSH, DHCP, DNS, and RDP traffic using Wireshark.
 
 <h2>Actions and Observations</h2>
 
