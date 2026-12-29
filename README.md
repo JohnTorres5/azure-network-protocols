@@ -53,7 +53,7 @@ After connecting to your Windows virtual machine via Remote Desktop Connection, 
 <br />
 
 <p>
-<img width="1171" height="311" alt="image2" src="https://github.com/user-attachments/assets/fcd0807c-c84b-4582-90f6-c6ca5f65c43b" />
+<img width="1250" height="343" alt="image8" src="https://github.com/user-attachments/assets/bcb5c447-78b2-41b1-af23-f3ac9c3af7b2" />
 </p>
 <p>
 This is what the traffic looks like when pinging an external website like google.com. ICMP traffic can also be used to test connectivity to external networks. You may notice DNS traffic occurring separately when the domain name is resolved into an IP address.
@@ -61,10 +61,10 @@ This is what the traffic looks like when pinging an external website like google
 <br />
 
 <p>
-<img src="https://i.imgur.com/DJmEXEB.png" height="80%" width="80%" alt="Disk Sanitization Steps"/>
+<img width="1916" height="763" alt="denyicmp" src="https://github.com/user-attachments/assets/33c39a74-5e2a-44fa-9509-7fee67980795" />
 </p>
 <p>
-Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.
+Open the network security group your Linux VM is using and disable inbound ICMP traffic. The inbound firewall rule DenyAnyCustomAnyInbound blocks ICMP traffic. This prevents the Ubuntu VM from responding to incoming ping requests.
 </p>
 <br />
 
