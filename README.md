@@ -69,10 +69,10 @@ Open the network security group your Linux VM is using and disable inbound ICMP 
 <br />
 
 <p>
-<img src="https://i.imgur.com/DJmEXEB.png" height="80%" width="80%" alt="Disk Sanitization Steps"/>
+<img width="1999" height="686" alt="image1" src="https://github.com/user-attachments/assets/14cd3433-8c64-43c6-889a-f2bb823f53d5" />
 </p>
 <p>
-Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.
+After blocking inbound ICMP traffic through the network security group. When we tried to continuously ping the Ubuntu VM, the Windows VM continued sending ping requests, but the Ubuntu VM no longer responded. You can even see it says 'Request timed out'.
 </p>
 <br />
 
