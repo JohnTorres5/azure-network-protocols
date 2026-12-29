@@ -80,15 +80,15 @@ After blocking inbound ICMP traffic through the network security group. When we 
 <img width="1999" height="706" alt="image5" src="https://github.com/user-attachments/assets/5b46b533-3766-4baa-a9a6-5a5b09c2aee9" />
 </p>
 <p>
-Unblocked the ICMP inbound traffic by deleting the inbound rule previously created. Afterward, continuously ping the Ubuntu VM and notice that once ICMP traffic was allowed again, the Ubuntu VM resumed responding to ping requests. This demonstrates how NSG rules control network traffic between virtual machines. 
+Unblock the ICMP inbound traffic by deleting the inbound rule previously created. Afterward, continuously ping the Ubuntu VM and notice that once ICMP traffic was allowed again, the Ubuntu VM resumed responding to ping requests. This demonstrates how NSG rules control network traffic between virtual machines. 
 </p>
 <br />
 
 <p>
-<img src="https://i.imgur.com/DJmEXEB.png" height="80%" width="80%" alt="Disk Sanitization Steps"/>
+<img width="1999" height="884" alt="image6" src="https://github.com/user-attachments/assets/5763782a-d125-4561-85b3-665ef5f9c344" />
 </p>
 <p>
-Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.
+SSH into your Linux VM using PowerShell with ssh username@<private IP address>. Once connected, run some Linux commands (cd, pwd, ls, etc.). SSH provides a secure way to remotely access another computer through an encrypted connection. Wireshark can identify SSH traffic, but cannot normally read the encrypted commands and responses. You can exit by typing exit, then pressing Enter. 
 </p>
 <br />
 
