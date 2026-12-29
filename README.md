@@ -88,7 +88,7 @@ Unblock the ICMP inbound traffic by deleting the inbound rule previously created
 <img width="1999" height="884" alt="image6" src="https://github.com/user-attachments/assets/5763782a-d125-4561-85b3-665ef5f9c344" />
 </p>
 <p>
-SSH into your Linux VM using PowerShell with ssh username@<private IP address>. Once connected, run some Linux commands (cd, pwd, ls, etc.). SSH provides a secure way to remotely access another computer through an encrypted connection. Wireshark can identify SSH traffic, but cannot normally read the encrypted commands and responses. You can exit by typing exit, then pressing Enter. 
+Filter Wireshark traffic to SSH. SSH into your Linux VM using PowerShell with ssh username@<private IP address>. Once connected, run some Linux commands (cd, pwd, ls, etc.). SSH provides a secure way to remotely access another computer through an encrypted connection. Wireshark can identify SSH traffic, but cannot normally read the encrypted commands and responses. You can exit by typing exit, then pressing Enter. 
 </p>
 <br />
 
@@ -96,7 +96,7 @@ SSH into your Linux VM using PowerShell with ssh username@<private IP address>. 
 <img width="1999" height="590" alt="image3" src="https://github.com/user-attachments/assets/fafe3321-de5a-4fbe-8577-3f4bc4b6aeb3" />
 </p>
 <p>
-In admin PowerShell, run ipconfig /renew. DHCP automatically assigns IP addresses and other network configuration information to devices. Renewing the IP address generates DHCP-related network traffic. 
+Filter Wireshark traffic to DHCP. In admin PowerShell, run ipconfig /renew. DHCP automatically assigns IP addresses and other network configuration information to devices. Renewing the IP address generates DHCP-related network traffic. 
 </p>
 <br />
 
@@ -104,16 +104,15 @@ In admin PowerShell, run ipconfig /renew. DHCP automatically assigns IP addresse
 <img width="1999" height="1067" alt="image7" src="https://github.com/user-attachments/assets/574efaef-bb49-4be8-86c9-737a5899927d" />
 </p>
 <p>
-From the command line, run nslookup on google.com and disney.com. DNS translates domain names into IP addresses. Wireshark allows us to observe DNS queries and responses between the Windows VM and the DNS server. 
+Filter Wireshark traffic to DNS. From the command line, run nslookup on google.com and disney.com. DNS translates domain names into IP addresses. Wireshark allows us to observe DNS queries and responses between the Windows VM and the DNS server. 
 </p>
 <br />
 
 <p>
-
-
+<img width="1999" height="1068" alt="image4" src="https://github.com/user-attachments/assets/4ee40c22-e8a0-451e-9b74-d6ccf13a7c79" />
 </p>
 <p>
-Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.
+Filter the Wireshark traffic to tcp.port == 3389. There is continuous traffic, which is because of our remote desktop connection. RDP allows users to remotely interact with another computer. Unlike a simple ping request, RDP continuously exchanges data to maintain the remote desktop session, including screen updates and user input.
 </p>
 <br />
 
