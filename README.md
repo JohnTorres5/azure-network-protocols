@@ -31,15 +31,16 @@ In this tutorial, we observe various network traffic to and from Azure Virtual M
 <img width="2560" height="1235" alt="Screenshot 2026-12-29 103151" src="https://github.com/user-attachments/assets/e5be9739-5a8d-49bc-82ba-c1a88d3e319a" />
 </p>
 <p>
-In Microsoft Azure, create a resource group. When you have completed that, start creating the Windows virtual machine first; ensure that while creating the virtual machine you select the previously created resource group, and allow it to create a virtual network and subnet. While creating the Linux virtual machine, ensure that you create it in the previous resource group and make sure the virtual network and subnet match those of the Windows virtual machine.
+In Microsoft Azure, create a resource group. When you have completed that, start creating the Windows virtual machine first; ensure that, while creating the virtual machine, you select the previously created resource group, and allow it to create a virtual network and subnet. While creating the Linux virtual machine, ensure that you create it in the previous resource group and make sure the virtual network and subnet match those of the Windows virtual machine.
 </p>
 <br />
 
 <p>
-<img src="https://i.imgur.com/DJmEXEB.png" height="80%" width="80%" alt="Disk Sanitization Steps"/>
+<img width="1723" height="303" alt="Screenshot 2026-12-29 104313" src="https://github.com/user-attachments/assets/1f6c0fde-1ac2-4c14-8222-83f12ff2d8a0" />
+<img width="1699" height="306" alt="Screenshot 2026-12-29 104336" src="https://github.com/user-attachments/assets/1db7958e-335d-4a9e-bc9d-6731bb59d212" />
 </p>
 <p>
-Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.
+You can see in the above images that both virtual machines are on the same virtual network vnet-westus2-1/snet-westus2-1. By placing both virtual machines on the same virtual network, we allow them to communicate using their private IP addresses.
 </p>
 <br />
 
