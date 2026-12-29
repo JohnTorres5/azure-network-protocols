@@ -48,15 +48,15 @@ You can see in the above images that both virtual machines are on the same virtu
 <img width="1171" height="311" alt="image2" src="https://github.com/user-attachments/assets/f5c3aa8d-b245-420f-8c52-e23d9a4b244d" />
 </p>
 <p>
-After connecting to your Windows virtual machine via remote desktop connection, download and open Wireshark. Start a packet capture by clicking the Ethernet connection and filtering for ICMP traffic. ICMP is used to test network connectivity. When we ping the Linux virtual machine, request packets are sent from the Windows VM, and the Ubuntu VM responds with reply packets.
+After connecting to your Windows virtual machine via Remote Desktop Connection, download and open Wireshark. Start a packet capture by clicking the Ethernet connection and filtering for ICMP traffic. ICMP is used to test network connectivity. When we ping the private ip address of the Linux virtual machine, request packets are sent from the Windows VM, and the Ubuntu VM responds with reply packets.
 </p>
 <br />
 
 <p>
-<img src="https://i.imgur.com/DJmEXEB.png" height="80%" width="80%" alt="Disk Sanitization Steps"/>
+<img width="1171" height="311" alt="image2" src="https://github.com/user-attachments/assets/fcd0807c-c84b-4582-90f6-c6ca5f65c43b" />
 </p>
 <p>
-Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.
+This is what the traffic looks like when pinging an external website like google.com. ICMP traffic can also be used to test connectivity to external networks. You may notice DNS traffic occurring separately when the domain name is resolved into an IP address.
 </p>
 <br />
 
